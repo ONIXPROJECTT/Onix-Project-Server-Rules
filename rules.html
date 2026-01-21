@@ -1,0 +1,404 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ONIX Project | SCP: Lost Control Rules</title>
+
+<style>
+body {
+    background:#0b0b10;
+    color:#ffffff;
+    font-family:Arial, Helvetica, sans-serif;
+    padding:30px;
+}
+h1,h2 { text-align:center; color:#a855f7; }
+h3 { color:#c084fc; margin-top:0; }
+
+.container {
+    max-width:1000px;
+    margin:auto;
+    background:#111118;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 20px rgba(168,85,247,.25);
+}
+
+.lang-buttons {
+    text-align:center;
+    margin-bottom:20px;
+}
+.lang-buttons button {
+    background:#1a1a2a;
+    color:#fff;
+    border:1px solid #a855f7;
+    padding:8px 16px;
+    margin:0 4px;
+    cursor:pointer;
+    border-radius:6px;
+}
+.lang-buttons button:hover {
+    background:#a855f7;
+    color:#000;
+}
+
+.section {
+    display:none;
+    max-height:420px;
+    overflow-y:auto;
+    padding-right:10px;
+}
+.section.active { display:block; }
+
+ol, ul { padding-left:22px; line-height:1.6; }
+li { margin-bottom:6px; }
+
+.next-btn {
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    font-size:16px;
+    font-weight:bold;
+    background:#a855f7;
+    color:#000;
+    border:none;
+    border-radius:8px;
+    opacity:.4;
+}
+.next-btn.enabled { opacity:1; cursor:pointer; }
+
+.agree-box {
+    margin-top:25px;
+    padding:20px;
+    background:#0f0f18;
+    border-left:4px solid #a855f7;
+    border-radius:8px;
+}
+
+footer {
+    text-align:center;
+    margin-top:40px;
+    opacity:.6;
+}
+</style>
+
+<script>
+let currentSection = 0;
+let currentLang = 'en';
+
+function showLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang').forEach(l => l.style.display = 'none');
+    document.querySelectorAll('.lang-' + lang).forEach(l => l.style.display = 'block');
+}
+
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section' + id).classList.add('active');
+    currentSection = id;
+}
+
+function checkScroll(el) {
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 5) {
+        const btn = el.querySelector('.next-btn');
+        if(btn) btn.classList.add('enabled');
+    }
+}
+
+function nextSection() {
+    showSection(currentSection + 1);
+}
+
+function toggleAccept(cb) {
+    document.getElementById('acceptBtn').disabled = !cb.checked;
+}
+
+window.onload = () => {
+    showLang('en');
+    showSection(0);
+};
+</script>
+</head>
+
+<body>
+
+<h1>SCP: Lost Control</h1>
+<h2>ONIX Project — Server Rules</h2>
+
+<div class="container">
+
+<div class="lang-buttons">
+    <button onclick="showLang('en')">EN</button>
+    <button onclick="showLang('pl')">PL</button>
+    <button onclick="showLang('ru')">RU</button>
+</div>
+
+<!-- ================= SECTION 1 : GENERAL ================= -->
+<div id="section0" class="section active" onscroll="checkScroll(this)">
+<h3 class="lang lang-en">General Section</h3>
+<h3 class="lang lang-pl">Sekcja Ogólna</h3>
+<h3 class="lang lang-ru">Общий раздел</h3>
+
+<ol class="lang lang-en">
+<li>These rules will be edited, and any changes will be announced.</li>
+<li>No RDM/Teamkilling.</li>
+<li>No Ghosting/MetaGaming.</li>
+<li>No Pixelwalking, going outside the map, or any other game-bugging behavior to your advantage.</li>
+<li>No killing without a person's ID.
+    <ol>
+        <li>The only way to verify an ID is to ask for it in written chat.</li>
+        <li>There is no official form for asking for an ID, but it is recommended to use "ID, 5s".</li>
+    </ol>
+</li>
+<li>Factions are ordered to complete their objectives.</li>
+<li>No binding on Spectator, Radio, or if someone asks to stop.</li>
+<li>No camping for longer than 60 seconds.</li>
+<li>No teaming if factions are hostile to each other.</li>
+<li>Obstructing the work of the Administration is prohibited.</li>
+<li>Prolonging a round is prohibited.</li>
+<li>Intentionally hitting allies is prohibited.
+    <ol>
+        <li>The severity of the hit is equivalent to a penalty.</li>
+    </ol>
+</li>
+<li>Griefing is prohibited.</li>
+</ol>
+
+<ol class="lang lang-pl">
+<li>Te zasady będą edytowane, a wszelkie zmiany zostaną ogłoszone.</li>
+<li>Zakaz RDM/Teamkillingu.</li>
+<li>Zakaz Ghostingu/MetaGamingu.</li>
+<li>Zakaz Pixelwalkingu, wychodzenia poza mapę lub używania bugów na swoją korzyść.</li>
+<li>Zakaz zabijania bez ID osoby.
+    <ol>
+        <li>Jedynym sposobem na sprawdzenie ID jest poproszenie o nie na czacie pisanym.</li>
+        <li>Nie ma oficjalnego formularza do sprawdzania ID, ale zaleca się użyć "ID, 5s".</li>
+    </ol>
+</li>
+<li>Frakcje mają obowiązek realizować swoje cele.</li>
+<li>Zakaz bindowania na Spectatorze, Radiu lub jeśli ktoś prosi o przerwanie.</li>
+<li>Zakaz campienia dłużej niż 60 sekund.</li>
+<li>Zakaz teamowania wrogich frakcji.</li>
+<li>Zakaz utrudniania pracy Administracji.</li>
+<li>Zakaz przedłużania rundy.</li>
+<li>Zakaz celowego ranienia sojuszników.
+    <ol>
+        <li>Ciężar uderzenia odpowiada karze.</li>
+    </ol>
+</li>
+<li>Zakaz griefowania.</li>
+</ol>
+
+<ol class="lang lang-ru">
+<li>Эти правила могут быть изменены, все изменения будут объявлены.</li>
+<li>Запрещены RDM/Teamkill.</li>
+<li>Запрещены Ghosting/MetaGaming.</li>
+<li>Запрещено пиксельное движение, выход за пределы карты или использование багов в своих целях.</li>
+<li>Запрещено убивать без ID игрока.
+    <ol>
+        <li>Единственный способ проверить ID — попросить его в письменном чате.</li>
+        <li>Официальной формы нет, рекомендуется использовать "ID, 5s".</li>
+    </ol>
+</li>
+<li>Фракции обязаны выполнять свои задачи.</li>
+<li>Запрещены бинды на Spectator, Radio или если кто-то просит остановиться.</li>
+<li>Запрещён кемпинг более 60 секунд.</li>
+<li>Запрещено сотрудничество враждующих фракций.</li>
+<li>Запрещено мешать работе администрации.</li>
+<li>Запрещено продлевать раунд.</li>
+<li>Намеренное поражение союзников запрещено.
+    <ol>
+        <li>Степень удара соответствует штрафу.</li>
+    </ol>
+</li>
+<li>Грифинг запрещен.</li>
+</ol>
+
+<button class="next-btn" onclick="nextSection()">→ NEXT</button>
+</div>
+
+<!-- ================= SECTION 2 : SCP ================= -->
+<div id="section1" class="section" onscroll="checkScroll(this)">
+<h3 class="lang lang-en">SCP Section</h3>
+<h3 class="lang lang-pl">Sekcja SCP</h3>
+<h3 class="lang lang-ru">Раздел SCP</h3>
+
+<ol class="lang lang-en">
+<li>Returning to the facility is forbidden.</li>
+<li>SCP-035 and SCP-049 may cooperate with Class D/N scientists.
+    <ol>
+        <li>Cooperation must be for completing common objectives, not teaming.</li>
+    </ol>
+</li>
+<li>SCP-999 may team with anyone.</li>
+</ol>
+
+<ol class="lang lang-pl">
+<li>Zakazuje się wracania do placówki.</li>
+<li>SCP-035, 049 mogą współpracować z klasą D/Naukowcami.
+    <ol>
+        <li>Współpraca powinna mieć charakter wykonania wspólnego celu, nie teamingu.</li>
+    </ol>
+</li>
+<li>SCP-999 może teamować się z kimkolwiek chce.</li>
+</ol>
+
+<ol class="lang lang-ru">
+<li>Возврат в объект запрещен.</li>
+<li>SCP-035, 049 могут сотрудничать с классом D/учёными.
+    <ol>
+        <li>Сотрудничество должно быть для выполнения общей цели, а не для тиминга.</li>
+    </ol>
+</li>
+<li>SCP-999 может объединяться с кем угодно.</li>
+</ol>
+
+<button class="next-btn" onclick="nextSection()">→ NEXT</button>
+</div>
+
+<!-- ================= SECTION 3 : BASE CLASSES ================= -->
+<div id="section2" class="section" onscroll="checkScroll(this)">
+<h3 class="lang lang-en">Base Classes Rules</h3>
+<h3 class="lang lang-pl">Regulamin Klas Podstawowych</h3>
+<h3 class="lang lang-ru">Правила основных классов</h3>
+
+<ol class="lang lang-en">
+<li>Class D and Scientists may not kill each other if:
+    <ol>
+        <li>Unarmed.</li>
+        <li>Still inside LCZ.</li>
+        <li>Following orders (if not, can be killed).</li>
+    </ol>
+</li>
+<li>Neutral classes may be killed before faction change if:
+    <ol>
+        <li>Armed.</li>
+        <li>Refuse team change.</li>
+        <li>Disrupting gameplay.</li>
+    </ol>
+</li>
+<li>The President may team with MTF and UIU.</li>
+<li>Classes are strictly forbidden to use the SCP-106 hole.</li>
+</ol>
+
+<ol class="lang lang-pl">
+<li>Klasa D i Naukowcy nie mogą się nawzajem zabijać jeżeli:
+    <ol>
+        <li>Osoba nie jest uzbrojona.</li>
+        <li>Nie wyszła z LCZ.</li>
+        <li>Wykonuje rozkazy (jeżeli nie, można ją zabić).</li>
+    </ol>
+</li>
+<li>Klasy neutralne mogą zostać zabite przed zmianą drużyny gdy:
+    <ol>
+        <li>Posiadają broń.</li>
+        <li>Odmawiają zmienienia drużyny.</li>
+        <li>Utrudniają rozrywkę.</li>
+    </ol>
+</li>
+<li>Prezydent ma prawo teamowania się z MTF oraz UIU.</li>
+<li>Klasy mają absolutny zakaz używania dziury w SCP-106.</li>
+</ol>
+
+<ol class="lang lang-ru">
+<li>Класс D и Учёные не могут убивать друг друга, если:
+    <ol>
+        <li>Не вооружены.</li>
+        <li>Находятся в LCZ.</li>
+        <li>Выполняют приказы (если нет – можно убить).</li>
+    </ol>
+</li>
+<li>Нейтральные классы могут быть убиты до смены команды, если:
+    <ol>
+        <li>Вооружены.</li>
+        <li>Отказываются сменить команду.</li>
+        <li>Мешают игре.</li>
+    </ol>
+</li>
+<li>Президент может объединяться с MTF и UIU.</li>
+<li>Классам строго запрещено использовать дыру SCP-106.</li>
+</ol>
+
+<button class="next-btn" onclick="nextSection()">→ NEXT</button>
+</div>
+
+<!-- ================= SECTION 4 : SUPPORT ================= -->
+<div id="section3" class="section" onscroll="checkScroll(this)">
+<h3 class="lang lang-en">Support Units Rules</h3>
+<h3 class="lang lang-pl">Regulamin Wsparć</h3>
+<h3 class="lang lang-ru">Правила подкреплений</h3>
+
+<ol class="lang lang-en">
+<li>MTF Epsilon, Beta-7, Alpha-1 may not cooperate with SCP, SH, or GOC.</li>
+<li>Alpha-1 may not activate Omega/Alpha warheads.</li>
+<li>GOC has priority to exterminate SCP and may not use SCP items.</li>
+<li>GRU has objective to exterminate all.</li>
+<li>UIU priority is rescue of President if alive.</li>
+</ol>
+
+<ol class="lang lang-pl">
+<li>MTF Epsilon, Beta-7, Alpha-1 ma zakaz jakiejkolwiek współpracy z SCP, SH i GOC.</li>
+<li>Alpha-1 nie może włączać Omega/Alfa warhead`a.</li>
+<li>GOC ma priorytet eksterminacji SCP i zakaz używania przedmiotów SCP.</li>
+<li>GRU ma cel eksterminacji wszystkich.</li>
+<li>Priorytet UIU to ratunek Prezydenta jeżeli żyje.</li>
+</ol>
+
+<ol class="lang lang-ru">
+<li>MTF Epsilon, Beta-7, Alpha-1 не могут сотрудничать с SCP, SH или GOC.</li>
+<li>Alpha-1 не может активировать Omega/Alpha боеголовки.</li>
+<li>GOC имеет приоритет на уничтожение SCP и запрещено использовать предметы SCP.</li>
+<li>GRU имеет цель уничтожить всех.</li>
+<li>Приоритет UIU – спасти Президента, если он жив.</li>
+</ol>
+
+<button class="next-btn" onclick="nextSection()">→ NEXT</button>
+</div>
+
+<!-- ================= SECTION 5 : FACTION RELATIONS + ACCEPT ================= -->
+<div id="section4" class="section" onscroll="checkScroll(this)">
+<h3 class="lang lang-en">Faction Relations</h3>
+<h3 class="lang lang-pl">Relacje Frakcji</h3>
+<h3 class="lang lang-ru">Отношения фракций</h3>
+
+<ul class="lang lang-en">
+<li><b>Friendly:</b> MTF–Scientists | Class D–UIU, CI | GOC–UIU | SCP–Serpent Hand</li>
+<li><b>Neutral:</b> UIU–MTF, Scientists, CI | GRU–CI | MCD–All</li>
+<li><b>Hostile:</b> GRU–All | GOC–MTF | UIU–GRU | MCD–MTF</li>
+</ul>
+
+<ul class="lang lang-pl">
+<li><b>Przyjazne:</b> MTF–Naukowcy | Klasa D–UIU, CI | GOC–UIU | SCP–Serpent Hand</li>
+<li><b>Neutralne:</b> UIU–MTF, Naukowcy, CI | GRU–CI | MCD–Wszyscy</li>
+<li><b>Wrogie:</b> GRU–Wszyscy | GOC–MTF | UIU–GRU | MCD–MTF</li>
+</ul>
+
+<ul class="lang lang-ru">
+<li><b>Дружественные:</b> MTF–Учёные | D–UIU, CI | GOC–UIU | SCP–Serpent Hand</li>
+<li><b>Нейтральные:</b> UIU–MTF, Учёные, CI | GRU–CI | MCD–Все</li>
+<li><b>Враждебные:</b> GRU–Все | GOC–MTF | UIU–GRU | MCD–MTF</li>
+</ul>
+
+<div class="agree-box">
+<label>
+<input type="checkbox" onchange="toggleAccept(this)">
+<span class="lang lang-en">I have read and agree to the server rules</span>
+<span class="lang lang-pl">Przeczytałem i akceptuję regulamin serwera</span>
+<span class="lang lang-ru">Я прочитал и принимаю правила сервера</span>
+</label>
+
+<button id="acceptBtn" class="next-btn enabled" disabled>
+ACCEPT RULES
+</button>
+</div>
+</div>
+
+</div>
+
+<footer>© ONIX Project — SCP: Lost Control</footer>
+
+</body>
+</html>
+```
+
+---
